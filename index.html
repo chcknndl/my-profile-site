@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>박성욱 | 퍼포먼스 마케터</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6366f1',
+            'primary-dark': '#4f46e5',
+            surface: '#1e293b',
+          },
+          fontFamily: {
+            sans: ['Noto Sans KR', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+    }
+
+    /* dot grid background */
+    .dot-grid {
+      background-image: radial-gradient(rgba(99, 102, 241, 0.15) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* typing cursor */
+    .cursor::after {
+      content: '|';
+      animation: blink 0.7s infinite;
+      color: #6366f1;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* fade-in on scroll */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* skill badge glow on hover */
+    .skill-badge:hover {
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.6);
+    }
+
+    /* gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #6366f1, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* card hover */
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: #6366f1;
+    }
+
+    /* navbar blur on scroll */
+    .navbar-scrolled {
+      background-color: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+    }
+
+    /* mobile menu */
+    #mobile-menu {
+      transition: max-height 0.3s ease, opacity 0.3s ease;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    #mobile-menu.open {
+      max-height: 300px;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#hero" class="text-xl font-bold gradient-text">박성욱</a>
+
+      <!-- Desktop links -->
+      <ul class="hidden md:flex gap-8 text-sm font-medium text-slate-300">
+        <li><a href="#about" class="hover:text-primary transition-colors">About</a></li>
+        <li><a href="#skills" class="hover:text-primary transition-colors">Skills</a></li>
+        <li><a href="#projects" class="hover:text-primary transition-colors">Projects</a></li>
+        <li><a href="#contact" class="hover:text-primary transition-colors">Contact</a></li>
+      </ul>
+
+      <!-- Mobile hamburger -->
+      <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-1" aria-label="메뉴 열기">
+        <span class="block w-6 h-0.5 bg-slate-300 transition-all"></span>
+        <span class="block w-6 h-0.5 bg-slate-300 transition-all"></span>
+        <span class="block w-6 h-0.5 bg-slate-300 transition-all"></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden bg-slate-900/95 backdrop-blur-md px-6">
+      <ul class="flex flex-col py-4 gap-4 text-sm font-medium text-slate-300">
+        <li><a href="#about" class="hover:text-primary transition-colors" onclick="closeMobileMenu()">About</a></li>
+        <li><a href="#skills" class="hover:text-primary transition-colors" onclick="closeMobileMenu()">Skills</a></li>
+        <li><a href="#projects" class="hover:text-primary transition-colors" onclick="closeMobileMenu()">Projects</a></li>
+        <li><a href="#contact" class="hover:text-primary transition-colors" onclick="closeMobileMenu()">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero" class="dot-grid min-h-screen flex items-center justify-center text-center px-6">
+    <div>
+      <p class="text-primary font-medium tracking-widest uppercase text-sm mb-4">Welcome to my portfolio</p>
+      <h1 class="text-5xl md:text-7xl font-bold mb-6">
+        안녕하세요,<br />
+        <span class="gradient-text">박성욱</span>입니다.
+      </h1>
+      <p class="text-2xl md:text-3xl text-slate-300 mb-10 font-light">
+        저는 <span id="typing" class="text-primary font-semibold cursor"></span>
+      </p>
+      <a href="#projects"
+         class="inline-block bg-primary hover:bg-primary-dark text-white font-semibold px-8 py-4 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/30">
+        포트폴리오 보기
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="fade-in grid md:grid-cols-2 gap-16 items-center">
+
+        <!-- Illustration -->
+        <div class="flex justify-center">
+          <div class="relative w-64 h-64 md:w-80 md:h-80">
+            <div class="absolute inset-0 bg-primary/20 rounded-full blur-3xl"></div>
+            <div class="relative w-full h-full rounded-full bg-surface border border-indigo-500/30 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-32 h-32 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div>
+          <p class="text-primary font-medium tracking-widest uppercase text-sm mb-3">About Me</p>
+          <h2 class="text-4xl font-bold mb-6">자기소개</h2>
+          <div class="space-y-4 text-slate-300 text-lg leading-relaxed">
+            <p>데이터를 기반으로 성과를 만드는 퍼포먼스 마케터입니다.</p>
+            <p>광고 캠페인 기획부터 ROAS 최적화까지, 숫자로 말하는 마케팅을 추구합니다.</p>
+            <p>끊임없이 테스트하고 분석하며 더 나은 결과를 향해 나아갑니다.</p>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-4 text-sm text-slate-400">
+            <span class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-green-400 inline-block"></span>
+              현재 활발히 활동 중
+            </span>
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+              spark4579@gmail.com
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills" class="py-24 px-6 bg-surface/40">
+    <div class="max-w-6xl mx-auto text-center">
+      <div class="fade-in">
+        <p class="text-primary font-medium tracking-widest uppercase text-sm mb-3">What I Know</p>
+        <h2 class="text-4xl font-bold mb-16">기술 스택</h2>
+      </div>
+
+      <div class="fade-in grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+
+        <!-- Skill: Google Ads -->
+        <div class="skill-badge bg-slate-800 border border-slate-700 rounded-2xl p-6 flex flex-col items-center gap-3 transition-all duration-300 cursor-default">
+          <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center">
+            <svg class="w-7 h-7 text-blue-400" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998zm19.4643-6.0004L15.4632 3.072C14.3586 1.1587 11.9121.5028 9.9988 1.6074S7.4295 5.1585 8.5341 7.0718l8.0009 13.8567c1.1046 1.9133 3.5511 2.5679 5.4644 1.4646 1.9134-1.1046 2.568-3.5511 1.4647-5.4644zM7.5137 4.8438L1.5645 15.1484A4.5 4.5 0 0 1 4 14.4297c2.5597-.0075 4.6248 2.1585 4.4941 4.7148l3.2168-5.5723-3.6094-6.25c-.4499-.7793-.6322-1.6394-.5878-2.4784z"/>
+            </svg>
+          </div>
+          <span class="font-semibold text-slate-200">Google Ads</span>
+        </div>
+
+        <!-- Skill: Looker Studio -->
+        <div class="skill-badge bg-slate-800 border border-slate-700 rounded-2xl p-6 flex flex-col items-center gap-3 transition-all duration-300 cursor-default">
+          <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center">
+            <svg class="w-7 h-7 text-purple-400" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M11.9475 0c-1.1598.0021-2.0982.944-2.096 2.1038a2.1 2.1 0 00.356 1.166l.895-.8959a.884.884 0 11.565.564l-.895.895c.9593.6478 2.2621.3953 2.91-.564.6478-.9593.3953-2.262-.564-2.91A2.096 2.096 0 0011.9475 0zm-.835 6.1128a3.2629 3.2629 0 00-.653-1.965l-1.164 1.162a1.667 1.667 0 01-.318 2.012l.632 1.5449a3.2819 3.2819 0 001.503-2.754zm-3.2499 1.666h-.03c-.9217.0009-1.6697-.7455-1.6707-1.6673-.001-.9217.7454-1.6697 1.6672-1.6707a1.669 1.669 0 01.9195.275l1.152-1.152c-1.4069-1.141-3.4724-.9257-4.6135.4811s-.9257 3.4723.481 4.6135a3.2799 3.2799 0 002.7275.6652l-.633-1.5439v-.001zm4.1279 1.3359c-.728 0-1.452.106-2.15.315l.922 2.2519c2.6872-.6819 5.4184.9438 6.1002 3.631.6818 2.6873-.9439 5.4184-3.6311 6.1002s-5.4184-.9439-6.1002-3.631c-.5682-2.2394.4655-4.5774 2.5041-5.6643l-.91-2.2449c-3.6908 1.808-5.2173 6.2657-3.4093 9.9567l.0005.001c1.808 3.6909 6.2657 5.2173 9.9567 3.4093l.001-.0005c3.6913-1.8071 5.2187-6.2645 3.4116-9.9558a7.4417 7.4417 0 00-6.6865-4.1696h-.008l-.001.001z"/>
+            </svg>
+          </div>
+          <span class="font-semibold text-slate-200">Looker Studio</span>
+        </div>
+
+        <!-- Skill: Claude Code -->
+        <div class="skill-badge bg-slate-800 border border-slate-700 rounded-2xl p-6 flex flex-col items-center gap-3 transition-all duration-300 cursor-default">
+          <div class="w-12 h-12 rounded-xl bg-orange-500/20 flex items-center justify-center">
+            <svg class="w-7 h-7 text-orange-300" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/>
+            </svg>
+          </div>
+          <span class="font-semibold text-slate-200">Claude Code</span>
+        </div>
+
+        <!-- Skill: Meta 광고 -->
+        <div class="skill-badge bg-slate-800 border border-slate-700 rounded-2xl p-6 flex flex-col items-center gap-3 transition-all duration-300 cursor-default">
+          <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center">
+            <svg class="w-7 h-7 text-blue-400" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/>
+            </svg>
+          </div>
+          <span class="font-semibold text-slate-200">Meta 광고</span>
+        </div>
+
+        <!-- Skill: GA4 -->
+        <div class="skill-badge bg-slate-800 border border-slate-700 rounded-2xl p-6 flex flex-col items-center gap-3 transition-all duration-300 cursor-default">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center">
+            <svg class="w-7 h-7 text-amber-400" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22.84 2.9982v17.9987c.0086 1.6473-1.3197 2.9897-2.967 2.9984a2.9808 2.9808 0 01-.3677-.0208c-1.528-.226-2.6477-1.5558-2.6105-3.1V3.1204c-.0369-1.5458 1.0856-2.8762 2.6157-3.1 1.6361-.1915 3.1178.9796 3.3093 2.6158.014.1201.0208.241.0202.3619zM4.1326 18.0548c-1.6417 0-2.9726 1.331-2.9726 2.9726C1.16 22.6691 2.4909 24 4.1326 24s2.9726-1.3309 2.9726-2.9726-1.331-2.9726-2.9726-2.9726zm7.8728-9.0098c-.0171 0-.0342 0-.0513.0003-1.6495.0904-2.9293 1.474-2.891 3.1256v7.9846c0 2.167.9535 3.4825 2.3505 3.763 1.6118.3266 3.1832-.7152 3.5098-2.327.04-.1974.06-.3983.0593-.5998v-8.9585c.003-1.6474-1.33-2.9852-2.9773-2.9882z"/>
+            </svg>
+          </div>
+          <span class="font-semibold text-slate-200">GA4</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="fade-in text-center mb-16">
+        <p class="text-primary font-medium tracking-widest uppercase text-sm mb-3">My Work</p>
+        <h2 class="text-4xl font-bold">프로젝트 / 포트폴리오</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <!-- Project 1: IT동아 -->
+        <div class="fade-in project-card bg-surface border border-slate-700/60 rounded-2xl overflow-hidden transition-all duration-300">
+          <div class="h-48 bg-gradient-to-br from-indigo-900 to-indigo-600 flex items-center justify-center relative">
+            <div class="absolute top-4 right-4 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full">🏆 대상</div>
+            <svg class="w-20 h-20 text-indigo-200 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">IT동아 실무 프로젝트</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              디지털 마케팅 전략을 직접 기획하고 실행한 실무 프로젝트. 데이터 분석 기반의 캠페인 설계로 최우수 대상을 수상했습니다.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="text-xs bg-indigo-500/20 text-indigo-300 px-3 py-1 rounded-full">디지털 마케팅</span>
+              <span class="text-xs bg-indigo-500/20 text-indigo-300 px-3 py-1 rounded-full">전략 기획</span>
+              <span class="text-xs bg-indigo-500/20 text-indigo-300 px-3 py-1 rounded-full">대상 수상</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: 지역상권 -->
+        <div class="fade-in project-card bg-surface border border-slate-700/60 rounded-2xl overflow-hidden transition-all duration-300">
+          <div class="h-48 bg-gradient-to-br from-emerald-900 to-emerald-600 flex items-center justify-center">
+            <svg class="w-20 h-20 text-emerald-200 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">지역상권 활성화 서포터즈</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              지역 소상공인을 위한 온·오프라인 홍보 마케팅을 기획하고 실행. SNS 콘텐츠 제작과 방문자 유입 전략으로 지역 상권 활성화에 기여했습니다.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full">소셜 마케팅</span>
+              <span class="text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full">콘텐츠 제작</span>
+              <span class="text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full">지역상권</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: 발성 빨대 -->
+        <div class="fade-in project-card bg-surface border border-slate-700/60 rounded-2xl overflow-hidden transition-all duration-300">
+          <div class="h-48 bg-gradient-to-br from-purple-900 to-pink-700 flex items-center justify-center">
+            <svg class="w-20 h-20 text-pink-200 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">발성 빨대 사업</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-5">
+              제품 기획부터 브랜딩, 온라인 판매 채널 구축까지 직접 운영한 창업 프로젝트. 퍼포먼스 마케팅을 적용해 고객 유입과 전환율을 최적화했습니다.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="text-xs bg-pink-500/20 text-pink-300 px-3 py-1 rounded-full">창업</span>
+              <span class="text-xs bg-pink-500/20 text-pink-300 px-3 py-1 rounded-full">제품 기획</span>
+              <span class="text-xs bg-pink-500/20 text-pink-300 px-3 py-1 rounded-full">전환 최적화</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="py-24 px-6 bg-surface/40">
+    <div class="max-w-2xl mx-auto text-center fade-in">
+      <p class="text-primary font-medium tracking-widest uppercase text-sm mb-3">Get in Touch</p>
+      <h2 class="text-4xl font-bold mb-6">연락하기</h2>
+      <p class="text-slate-400 text-lg mb-10">
+        협업 제안, 프로젝트 문의 등 어떤 내용이든 편하게 연락주세요.
+      </p>
+
+      <a href="mailto:spark4579@gmail.com"
+         class="inline-flex items-center gap-3 bg-primary hover:bg-primary-dark text-white font-semibold px-8 py-4 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/30 text-lg">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        spark4579@gmail.com
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="py-8 px-6 border-t border-slate-800 text-center text-slate-500 text-sm">
+    <p>© 2026 박성욱. All rights reserved.</p>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // --- Typing animation ---
+    const roles = ['퍼포먼스 마케터', 'Meta 광고 전문가', 'GA4 분석가', '데이터 드리븐 마케터'];
+    const typingEl = document.getElementById('typing');
+    let roleIdx = 0, charIdx = 0, deleting = false;
+
+    function type() {
+      const current = roles[roleIdx];
+      if (!deleting) {
+        typingEl.textContent = current.slice(0, ++charIdx);
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(type, 1800);
+          return;
+        }
+      } else {
+        typingEl.textContent = current.slice(0, --charIdx);
+        if (charIdx === 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+        }
+      }
+      setTimeout(type, deleting ? 60 : 100);
+    }
+    type();
+
+    // --- Navbar scroll effect ---
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('navbar-scrolled', window.scrollY > 40);
+    });
+
+    // --- Mobile menu ---
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+    }
+
+    // --- Scroll fade-in ---
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
